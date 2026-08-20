@@ -1,0 +1,235 @@
+﻿/* ==========================================================================
+   yourVID - Modern Styles & Animations
+   ========================================================================== */
+
+:root {
+  --yte-primary: #ff0055;
+  --yte-primary-glow: rgba(255, 0, 85, 0.4);
+  --yte-accent: #00f0ff;
+  --yte-bg-glass: rgba(18, 18, 24, 0.82);
+  --yte-border-glass: rgba(255, 255, 255, 0.12);
+  --yte-text-main: #f1f1f5;
+  --yte-text-muted: #9999aa;
+}
+
+/* yourVID Toolbar Container */
+.yte-toolbar-container {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  margin: 10px 0;
+  background: var(--yte-bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--yte-border-glass);
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+  user-select: none;
+  z-index: 9998;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.yte-toolbar-container:hover {
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Toolbar Buttons */
+.yte-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 34px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+  color: var(--yte-text-main);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.yte-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.yte-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.yte-btn.active {
+  background: var(--yte-primary);
+  border-color: var(--yte-primary);
+  box-shadow: 0 0 14px var(--yte-primary-glow);
+  color: #ffffff;
+}
+
+.yte-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0;
+}
+
+/* Tooltip */
+.yte-btn[data-tooltip]:before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: rgba(10, 10, 15, 0.95);
+  color: #fff;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.15s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  z-index: 10000;
+}
+
+.yte-btn[data-tooltip]:hover:before {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Dropdown Popup inside Toolbar */
+.yte-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: rgba(15, 15, 22, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--yte-border-glass);
+  border-radius: 12px;
+  padding: 12px 14px;
+  min-width: 220px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Slider Controls */
+.yte-slider-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--yte-text-muted);
+}
+
+.yte-slider-row label {
+  min-width: 65px;
+  color: var(--yte-text-main);
+}
+
+.yte-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--yte-primary);
+  cursor: pointer;
+}
+
+.yte-slider-row span {
+  font-variant-numeric: tabular-nums;
+  min-width: 38px;
+  text-align: right;
+  color: var(--yte-accent);
+}
+
+/* In-Video HUD Notifications (e.g. Volume/Speed change) */
+.yte-hud-toast {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: rgba(10, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.yte-hud-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Zen / Distraction-Free Mode */
+body.yte-zen-active #secondary,
+body.yte-zen-active #related,
+body.yte-zen-active #comments,
+body.yte-zen-active #chat,
+body.yte-zen-active .ytp-ce-element {
+  display: none !important;
+}
+
+/* Ambilight Canvas */
+.yte-ambilight-canvas {
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Notes & AI Floating Windows */
+.yte-notes-panel, .yte-ai-modal {
+  position: fixed;
+  bottom: 80px;
+  right: 24px;
+  width: 340px;
+  background: rgba(18, 18, 24, 0.94);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  z-index: 99999;
+  display: none;
+  font-family: inherit;
+  animation: yteFadeIn 0.25s ease;
+}
+
+.yte-ai-modal {
+  bottom: 80px;
+  right: 24px;
+  width: 380px;
+}
+
+@keyframes yteFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.yte-notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}

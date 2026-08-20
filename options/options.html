@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yourVID - Options & Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar / Brand -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <div>
+          <h2>your<span style="color: #00f0ff;">VID</span></h2>
+          <p>YouTube Superpowers</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#toolbar" class="nav-item active">Toolbar Buttons</a>
+        <a href="#playback" class="nav-item">Playback & Speed</a>
+        <a href="#wheel" class="nav-item">Mouse Wheel</a>
+        <a href="#shortcuts" class="nav-item">Keyboard Shortcuts</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content">
+      <!-- Section: Toolbar Buttons -->
+      <section class="card" id="toolbar">
+        <h3>🎯 Toolbar Buttons</h3>
+        <p class="desc">Select which action buttons appear in the video player toolbar.</p>
+        
+        <div class="grid-options">
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-loop" checked>
+            <span>🔄 A-B Loop</span>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-screenshot" checked>
+            <span>📸 Screenshot</span>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-speed" checked>
+            <span>⚡ Speed Control</span>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-filters" checked>
+            <span>🎛️ Video Filters</span>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-audioBoost" checked>
+            <span>🔊 Audio Booster (600%)</span>
+          </label>
+          <label class="checkbox-card">
+            <input type="checkbox" id="btn-pip" checked>
+            <span>🪟 Picture-in-Picture</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section: Playback & Wheel -->
+      <section class="card" id="playback">
+        <h3>⚡ Playback & Audio Controls</h3>
+        <div class="field-row">
+          <div>
+            <label class="field-title">Default Playback Speed</label>
+            <p class="field-sub">Initial speed when video player loads</p>
+          </div>
+          <select id="default-speed" class="select-input">
+            <option value="0.75">0.75x</option>
+            <option value="1.0" selected>1.0x (Normal)</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2.0">2.0x</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <div>
+            <label class="field-title">Mouse Wheel (Scroll) Action</label>
+            <p class="field-sub">Action triggered when scrolling over the video element</p>
+          </div>
+          <select id="wheel-action" class="select-input">
+            <option value="volume" selected>Adjust Volume</option>
+            <option value="speed">Adjust Playback Speed</option>
+            <option value="none">Disabled</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Section: Shortcuts Reference -->
+      <section class="card" id="shortcuts">
+        <h3>⌨️ Keyboard Shortcuts Reference</h3>
+        <div class="shortcut-list">
+          <div class="shortcut-row">
+            <span>Set Loop Point A</span>
+            <kbd>Alt + A</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Set Loop Point B</span>
+            <kbd>Alt + B</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Toggle A-B Loop</span>
+            <kbd>Alt + L</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Capture Screenshot</span>
+            <kbd>Alt + S</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Toggle Video Notepad</span>
+            <kbd>Alt + N</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Toggle Zen / Distraction-Free Mode</span>
+            <kbd>Alt + Z</kbd>
+          </div>
+          <div class="shortcut-row">
+            <span>Frame Step (Backward / Forward)</span>
+            <kbd>, / .</kbd>
+          </div>
+        </div>
+      </section>
+
+      <!-- Save Bar -->
+      <div class="save-bar">
+        <span id="save-status" class="save-status">Settings saved successfully.</span>
+        <button id="save-btn" class="save-btn">Save Settings</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>
